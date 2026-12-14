@@ -1,0 +1,55 @@
+{
+  "name": "Beltopolis",
+  "short_name": "Beltopolis",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#1b2433",
+  "theme_color": "#1b2433",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "/",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
+  "description": "Cozy idle factory builder: belts lay themselves, build harvesters and crafters, Rebirth through eras and Ascend to new worlds. Controller-friendly Xbox edition.",
+  "categories": [
+    "games"
+  ],
+  "lang": "en-US",
+  "dir": "ltr",
+  "screenshots": [
+    {
+      "src": "screenshots/xbox_01_factory.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Beltopolis on TV"
+    }
+  ]
+}

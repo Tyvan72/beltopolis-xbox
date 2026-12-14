@@ -1,0 +1,62 @@
+/* ===== Beltopolis — Xbox / TV edition (loaded after style.css; only html.xbox) =====
+   Layout is done at 1280x720 CSS px and scaled to the TV by xbox-boot.js (html zoom 1.5 on 1080p).
+   --tvx/--tvy = TV safe-area margins (about 5% of the screen). */
+html.xbox{--tvx:44px;--tvy:26px;--btn:#6c5ce7;--btn2:#5a45e0;--dkw:440px;cursor:default}
+html.xbox body{background:#11161f}
+/* ---- one button colour: purple at the start, shifting with every Ascension (set by xbox.js) — never green ---- */
+html.xbox .btn,html.xbox .btn.green,html.xbox .btn.gold,html.xbox .btn.gray{background:linear-gradient(180deg,var(--btn),var(--btn2));color:#fff}
+html.xbox .btn.gray{filter:saturate(.45) brightness(.92)}
+html.xbox .btn:disabled{filter:grayscale(.6) brightness(.85);opacity:.6}
+html.xbox .iap-buy:not(.owned){background:linear-gradient(180deg,var(--btn),var(--btn2))!important;color:#fff!important}
+html.xbox .iap-buy b,html.xbox .iap-buy span{color:#fff!important}
+html.xbox .dk-tab.main{background:linear-gradient(135deg,var(--btn),var(--btn2))}
+/* ---- TV safe area: map fills the screen, UI stays inside the safe frame ---- */
+html.xbox.desk #dock{top:var(--tvy);right:var(--tvx);bottom:var(--tvy);border-radius:20px;overflow:hidden}
+html.xbox.desk #cv{width:calc(100% - var(--dkw) - var(--tvx))}
+html.xbox.desk #frame{right:calc(var(--dkw) + var(--tvx))}
+html.xbox.desk #top{right:calc(var(--dkw) + var(--tvx));padding:calc(var(--tvy) + 4px) 14px 0 var(--tvx)}
+html.xbox.desk #bottom{right:calc(var(--dkw) + var(--tvx));left:var(--tvx);padding-bottom:calc(var(--tvy) + 34px)}
+html.xbox.desk #hint{left:calc((100% - var(--dkw) - var(--tvx)) / 2);bottom:calc(var(--tvy) + 104px)}
+html.xbox.desk #toast,html.xbox.desk #banner,html.xbox.desk #achToast,html.xbox.desk #testBadge,html.xbox.desk #findToast{left:calc((100% - var(--dkw) - var(--tvx)) / 2)}
+html.xbox.desk #hutLoc{right:calc(var(--dkw) + var(--tvx) + 12px)}
+html.xbox.desk #multibar{left:var(--tvx);right:calc(var(--dkw) + var(--tvx) + 16px);bottom:calc(var(--tvy) + 104px)}
+html.xbox.desk body.photo-mode #dock{display:none}
+/* slightly bigger, bolder type for 10-foot reading (on top of the 1.5x scale) */
+html.xbox .dk-tab{font-size:12.5px}
+html.xbox .dk-tab .ic{font-size:20px}
+html.xbox #sheet .sub,html.xbox #sheet small{font-size:max(12.5px,1em)}
+/* hide phone/App-Store-only rows */
+html.xbox .ratebtn{display:none!important}
+html.xbox.xb-free .storebtn,html.xbox.xb-free .iap-shop,html.xbox.xb-free .pk-sec:has(+ .iap-shop){display:none!important}
+/* ---- controller focus ring + map cursor ---- */
+#padFocus{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:100000;border-radius:14px;
+  box-shadow:0 0 0 3px #fff,0 0 0 6px #ffd23f,0 0 22px 6px rgba(255,210,63,.75);transition:left .08s,top .08s,width .08s,height .08s;display:none}
+#padFocus.on{display:block}
+#padCursor{position:fixed;left:0;top:0;pointer-events:none;z-index:6;display:none}
+#padCursor.on{display:block}
+#padCursor .pc-box{position:absolute;inset:0;border-radius:18%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 0 18px 4px rgba(255,210,63,.85),inset 0 0 0 2px rgba(255,210,63,.9);background:rgba(255,255,255,.10);animation:pcPulse 1s ease-in-out infinite alternate}
+@keyframes pcPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
+#padCursor .pc-tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:rgba(20,26,40,.92);color:#fff;font:800 14px/1 -apple-system,Segoe UI,sans-serif;padding:7px 10px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.4);display:flex;align-items:center;gap:7px}
+#padCursor .pc-tip:empty{display:none}
+/* ---- on-screen button prompts ---- */
+#padHints{position:fixed;left:var(--tvx);right:calc(var(--dkw) + var(--tvx) + 10px);bottom:var(--tvy);z-index:7;display:none;justify-content:center;flex-wrap:wrap;gap:6px 14px;pointer-events:none;
+  font:800 13px/1 -apple-system,Segoe UI,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}
+#padHints.on{display:flex}
+#padHints .ph{display:inline-flex;align-items:center;gap:6px;background:rgba(14,18,28,.78);border-radius:999px;padding:4px 10px 4px 4px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.pg{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border-radius:999px;font:900 12px/1 -apple-system,Segoe UI,sans-serif;color:#fff;background:#2a3142;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85);box-sizing:border-box;flex:none}
+.pg.a{color:#9be38f}.pg.b{color:#ff8f8f}.pg.x{color:#8fc3ff}.pg.y{color:#ffe07a}
+.pg.sh{border-radius:6px;min-width:30px;font-size:11px}
+.pg.st{font-size:11px}
+/* glyph badges on the real buttons (shown while a controller is in use) */
+html.xbox .padg{display:none;position:absolute;top:-8px;left:-6px;z-index:2;transform:scale(.9)}
+html.xbox.pad .padg{display:inline-flex}
+html.xbox #bottom .nav{position:relative}
+html.xbox .dk-tabs{position:relative}
+html.xbox .dk-tabs .padg.lb{left:-12px;top:50%;transform:translateY(-50%) scale(.85)}
+html.xbox .dk-tabs .padg.rb{left:auto;right:-12px;top:50%;transform:translateY(-50%) scale(.85)}
+html.xbox.pad .dk-tabs{margin:0 10px}
+/* controller mode: hide the OS pointer, no hover effects stuck on */
+html.xbox.pad,html.xbox.pad *{cursor:none!important}
+/* start screen hint */
+#padStart{position:fixed;left:50%;top:18%;transform:translateX(-50%);margin-left:calc((var(--dkw) + var(--tvx)) / -2);z-index:8;background:rgba(14,18,28,.88);color:#fff;border-radius:16px;padding:12px 18px;font:800 15px/1.3 -apple-system,Segoe UI,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;transition:opacity .4s}
+#padStart.hide{opacity:0}
